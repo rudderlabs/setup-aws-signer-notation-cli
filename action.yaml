@@ -35,9 +35,11 @@ runs:
 
     - name: Check the public key
       shell: bash
+      env:
+        PUBLIC_KEY: ${{ inputs.public-key }}
       run: |
         echo "Writing public key..."
-        echo "${{ inputs.public-key }}" > public.key
+        echo "$PUBLIC_KEY" > public.key
 
         echo "Importing public key..."
         gpg --import public.key
